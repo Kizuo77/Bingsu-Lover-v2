@@ -327,43 +327,50 @@ async function showReceipt(order, result, customer) {
   ensureReceiptButton(); updateCartUI();
 }
 
-        async function submitOrder() {
-            if (cart.length === 0 || document.getElementById("checkoutBtn").disabled) return;
+let checkoutBusy=false;
+function checkoutLeave(e){e.preventDefault();e.returnValue='';}
+function checkoutPopup(mode,message=''){
+ let d=document.getElementById('checkout-progress');
+ if(!d){
+ d=document.createElement('dialog');d.id='checkout-progress';d.setAttribute('aria-labelledby','checkout-progress-title');
+ d.innerHTML=`<style>
+ #checkout-progress{position:fixed;inset:0;margin:auto;width:min(90vw,380px);box-sizing:border-box;padding:28px;border:1px solid var(--brand-accent,#a63e64);border-radius:28px;background:var(--brand-bg,#fff7f0);color:var(--brand-ink,#65434e);text-align:center;box-shadow:0 20px 80px #0005;font-family:inherit;max-height:90vh;overflow:auto}
+ #checkout-progress::backdrop{background:#201523aa;backdrop-filter:blur(5px)}
+ #checkout-progress .checkout-wheel{width:78px;height:78px;margin:0 auto 18px;position:relative;display:grid;place-items:center;font-size:32px}
+ #checkout-progress .checkout-wheel:before{content:'';position:absolute;inset:0;border:4px solid var(--brand-pink,#fce0e9);border-top-color:var(--brand-accent,#a63e64);border-radius:50%;animation:checkoutSpin .85s linear infinite}
+ #checkout-progress:not([data-mode="loading"]) .checkout-wheel:before{animation:none;border-color:var(--brand-accent,#a63e64)}
+ @keyframes checkoutSpin{to{transform:rotate(360deg)}}
+ @media(prefers-reduced-motion:reduce){#checkout-progress .checkout-wheel:before{animation:none}}
+ #checkout-progress h2{font-size:21px;font-weight:800;margin:0 0 12px}#checkout-progress p{font-size:14px;line-height:1.7;overflow-wrap:anywhere}#checkout-progress button{margin-top:18px;padding:12px 24px;width:100%;border-radius:16px;background:var(--brand-accent,#a63e64);color:white;font-weight:700}#checkout-progress button[hidden]{display:none}
+ </style><div class="checkout-wheel" aria-hidden="true"></div><h2 id="checkout-progress-title"></h2><p role="status" aria-live="polite"></p><button type="button">ປິດ / Close</button>`;
+ d.addEventListener('cancel',e=>{if(checkoutBusy)e.preventDefault();});
+ d.querySelector('button').onclick=()=>{if(!checkoutBusy)d.close();};document.body.append(d);
+ }
+ d.dataset.mode=mode;d.setAttribute('aria-busy',String(mode==='loading'));
+ d.querySelector('.checkout-wheel').textContent=mode==='loading'?'🍧':mode==='success'?'✓':'!';
+ d.querySelector('h2').textContent=mode==='loading'?'ກຳລັງສັ່ງອາຫານ...':mode==='success'?'ສັ່ງສຳເລັດ!':mode==='unknown'?'ຍັງຢືນຢັນອໍເດີບໍ່ໄດ້':'ສັ່ງບໍ່ສຳເລັດ';
+ d.querySelector('p').textContent=message||'ກະລຸນາລໍຖ້າ ຢ່າປິດໜ້ານີ້';d.querySelector('button').hidden=mode==='loading';if(!d.open)d.showModal();return d;
+}
+async function submitOrder(){
+ const btn=document.getElementById('checkoutBtn');if(checkoutBusy||!cart.length||btn.disabled)return;
+ const customerName=document.getElementById('customer-name').value.trim();if(!customerName){alert('⚠️ ກະລຸນາປ້ອນຊື່ ຫຼື ເບີໂທລະສັບ!');document.getElementById('customer-name').focus();return;}
+ const originalText=btn.innerText,currentOrderItems=JSON.parse(JSON.stringify(cart));let sent=false, saved=false, popup;
+ checkoutBusy=true;btn.disabled=true;btn.innerText='ກຳລັງດຳເນີນການ...';window.addEventListener('beforeunload',checkoutLeave);
+ try{
+ popup=checkoutPopup('loading');
+ await loadMenu();if(!menuRefreshOK)throw Error('ກວດສອບເມນູບໍ່ສຳເລັດ');
+ const live=menuData.flatMap(g=>g.items);const unavailable=currentOrderItems.filter(x=>!live.some(i=>i.id===x.id&&i.available!==false));
+ if(unavailable.length)throw Error('ສິນຄ້າໝົດ: '+[...new Set(unavailable.map(x=>x.name))].join(', '));
+ sent=true;const result=await rpc('placeOrder',{table:tableNumber,customer:customerName,items:currentOrderItems});
+ if(!result||!result.id||!Number.isFinite(Number(result.total)))throw Error('Invalid order response');
+ saved=true;cart=[];updateCartUI();closeConfirmCartModal();
+ popup.querySelector('p').textContent='ສັ່ງສຳເລັດ! ກຳລັງສ້າງໃບບິນ...';
+ try{await showReceipt(currentOrderItems,result,customerName);popup.close();}catch(e){console.error(e);checkoutPopup('success','ORDER: '+result.id+' — ສ້າງໃບບິນບໍ່ສຳເລັດ. ກະລຸນາແຈ້ງພະນັກງານ.');}
+ }catch(e){console.error(e);checkoutPopup(saved?'success':sent?'unknown':'error',saved?'ບັນທຶກອໍເດີແລ້ວ. ກະລຸນາແຈ້ງພະນັກງານ.':sent?'ກະລຸນາໃຫ້ພະນັກງານກວດສອບອໍເດີກ່ອນສັ່ງອີກຄັ້ງ. '+(e.message||''):(e.message||'')+' — ກະລຸນາລອງໃໝ່.');}
+ finally{checkoutBusy=false;window.removeEventListener('beforeunload',checkoutLeave);btn.innerText=originalText;btn.disabled=false;}
+}
 
-            const customerName = document.getElementById('customer-name').value.trim();
-            if (!customerName) {
-                alert('⚠️ ກະລຸນາປ້ອນຊື່ ຫຼື ເບີໂທລະສັບ!');
-                document.getElementById('customer-name').focus();
-                return;
-            }
-
-            const btn = document.getElementById('checkoutBtn');
-            const originalText = btn.innerText;
-            btn.innerText = 'ກຳລັງດຳເນີນການ...';
-            btn.disabled = true;
-
-            let currentOrderItems = [...cart];
-            let roundTotal = currentOrderItems.reduce((sum, item) => sum + item.price, 0);
-            let nowString = new Date().toLocaleString();
-
-            try {
-                await loadMenu();
-                const live=menuData.flatMap(g=>g.items);
-                const unavailable=currentOrderItems.filter(x=>!live.some(i=>i.id===x.id&&i.available!==false));
-                if(unavailable.length){alert('ສິນຄ້າໝົດ: '+[...new Set(unavailable.map(x=>x.name))].join(', '));return;}
-                const result = await rpc("placeOrder",{table:tableNumber,customer:customerName,items:currentOrderItems});
-                cart = []; updateCartUI(); closeConfirmCartModal();
-                try { await showReceipt(currentOrderItems, result, customerName); } catch (slipError) { console.error(slipError); alert('Order saved: '+result.id+' — Slip error: '+slipError.message); }
-            } catch (error) {
-                console.error(error);
-                alert('Order error: '+error.message);
-            } finally {
-                btn.innerText = originalText;
-                btn.disabled = false;
-            }
-        }
-
-let menuLoaded=false, menuRequest=null, menuSignature='';
+let menuLoaded=false, menuRequest=null, menuSignature='', menuRefreshOK=false;
 function loadMenu() {
  if(menuRequest)return menuRequest;
  const container=document.getElementById('menu-container');
@@ -379,8 +386,8 @@ function loadMenu() {
     if(categoriesChanged){const nav=document.getElementById('category-nav');nav.replaceChildren();menuData.forEach((g,i)=>{const a=document.createElement('a');a.href='#group-'+i;a.textContent=g.category;nav.appendChild(a);});}
     menuSignature=signature;
    }
-   menuLoaded=true;
-  }catch(e){console.warn('Menu refresh failed',e);if(!menuLoaded)container.textContent='Menu error: '+(e.message||String(e));}
+   menuLoaded=true;menuRefreshOK=true;
+  }catch(e){menuRefreshOK=false;console.warn('Menu refresh failed',e);if(!menuLoaded)container.textContent='Menu error: '+(e.message||String(e));}
  })().finally(()=>{menuRequest=null;});
  return menuRequest;
 }
