@@ -202,7 +202,6 @@ body .hero-copy .eyebrow:after {
   letter-spacing: 0.1em;
   color: #9e6e10;
   font-weight: 700;
-  animation: nySparklePulse 2.4s ease-in-out infinite;
 }
 
 /* ปุ่มหลัก: กรมท่าหรูตัดขอบทอง + แสงโกลว์เวลาโฮเวอร์ */
