@@ -1,0 +1,485 @@
+
+    @keyframes softBounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(236, 72, 153, 0.2); }
+    }
+    .animate-special-card {
+        animation: softBounce 1.5s infinite ease-in-out;
+        background: linear-gradient(135deg, #fcfcfc 0%, #ffffff 100%);
+        border: 2px solid #fb7185 !important;
+    }
+    
+
+
+:root{--rose:#a82d51;--ink:#38252b;--paper:#fffaf7;--line:#eadbdc}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0!important;padding:0 20px 130px!important;background:var(--paper)!important;color:var(--ink);font-family:Manrope,'Noto Sans Lao',sans-serif!important}button{cursor:pointer;min-height:40px;transition:background .2s,transform .2s}button:active{transform:scale(.96)}.site-header{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-1px}.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}.table-pill{border:1px solid var(--line);border-radius:99px;padding:9px 15px;font-size:12px;white-space:nowrap;background:white}.hero{max-width:1120px;margin:0 auto 24px;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:360px;background:linear-gradient(125deg,#fcece9,#edc4ce);border-radius:32px;overflow:hidden;position:relative}.hero-copy{padding:44px;z-index:1}.eyebrow{font-size:10px;letter-spacing:3px;font-weight:800;color:var(--rose)}.hero h1{font-size:clamp(48px,7vw,96px);line-height:.94;letter-spacing:-.075em;font-weight:800;margin:18px 0;color:#902544}.hero p{font-size:16px;line-height:1.8;margin:20px 0}.hero a{display:inline-block;background:var(--rose);color:white;padding:13px 23px;border-radius:99px;font-size:13px;font-weight:700;text-decoration:none}.hero-photo{height:100%;min-height:360px;overflow:hidden;position:relative}.hero-photo img{width:100%;height:100%;position:absolute;object-fit:cover;object-position:center;transition:transform .15s linear}.category-nav{position:sticky;top:0;z-index:25;background:#fffaf7ed;backdrop-filter:blur(16px);max-width:1120px;margin:auto;display:flex;gap:8px;overflow:auto;padding:12px 0;scrollbar-width:none}.category-nav a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:10px 18px;font-size:13px;text-decoration:none;color:var(--ink);background:white}.category-nav a:hover,.category-nav a.active{background:var(--rose);color:white;border-color:var(--rose)}#menu-container{max-width:1120px!important;margin:auto}.menu-group{scroll-margin-top:76px;margin:32px 0!important}.group-title{font-size:23px;font-weight:800;margin:0 0 18px;letter-spacing:-.5px}.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.product-card{background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden;position:relative;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}.product-card:hover{transform:translateY(-3px);box-shadow:0 14px 35px #71304412}.product-image{width:100%;aspect-ratio:1.35;object-fit:cover;background:#f5e8e7;display:block}.product-info{padding:17px;display:flex;flex-direction:column;flex:1}.product-info h3{font-size:15px;line-height:1.6;min-height:48px}.product-info>p{font-size:18px;color:var(--rose);margin:6px 0 12px}.product-info>div{margin-top:auto!important;gap:6px}.product-info button{min-height:40px}.special-tag{position:absolute;top:12px;left:12px;background:#fffaf7;color:var(--rose);padding:6px 11px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:1px}.bg-pink-600{background:var(--rose)!important}.text-pink-600,.text-pink-700{color:var(--rose)!important}#cartBar{max-width:720px!important;bottom:12px!important;left:12px!important;right:12px!important;border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 45px #53253b24;padding:15px 20px!important;background:#fffffff5!important;backdrop-filter:blur(12px)}#optionModal,#confirmCartModal{backdrop-filter:blur(6px);background:#301b2b66!important}#optionModal>div,#confirmCartModal>div{max-width:520px!important;padding:24px!important;border-radius:28px 28px 0 0!important}#modalTitle,#confirmCartModal h2{font-size:19px!important}#topping-list label{padding:14px!important;border-color:var(--line)!important;font-size:14px}#topping-list label:has(input:checked){background:#fce8ee;border-color:var(--rose)!important}#customer-name{font-size:16px!important}#checkoutBtn{font-size:14px!important}.footer-note{text-align:center;color:#987a83;font-size:12px;padding:35px 0}.image-error{object-fit:contain!important} @media(min-width:700px){#optionModal,#confirmCartModal{align-items:center!important}#optionModal>div,#confirmCartModal>div{border-radius:28px!important}}@media(max-width:650px){body{padding:0 12px 110px!important}.site-header{padding:15px 3px}.brand{font-size:18px}.brand img{width:34px;height:34px}.hero{grid-template-columns:1fr;min-height:0;border-radius:24px}.hero-copy{padding:26px 24px 18px}.hero h1{font-size:58px;margin:12px 0}.hero p{font-size:14px;margin:12px 0}.hero-photo{min-height:230px;max-height:300px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-info{padding:11px}.product-info h3{font-size:13px;min-height:44px}.product-info>p{font-size:16px}.product-info button{padding-left:9px!important;padding-right:9px!important}.product-info [id^=qty-]{padding:0 6px!important}.group-title{font-size:19px}.product-card{border-radius:17px}.category-nav a{font-size:12px;padding:9px 14px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.slideshow{isolation:isolate;min-height:360px}.slideshow .banner-slide{inset:0;opacity:0;transform:scale(1.02);transition:opacity .9s ease,transform 5.8s ease-out;pointer-events:none}.slideshow .banner-slide.shown{opacity:1;transform:scale(1.09)}.slide-controls{position:absolute;z-index:3;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:4px 8px;background:#38252b77;backdrop-filter:blur(12px);border-radius:40px;color:white}.slide-controls button{background:transparent;border:0;color:white;min-height:36px;min-width:28px;padding:0;font-size:20px}.slide-controls .slide-dot{min-width:22px;position:relative}.slide-dot:after{content:'';display:block;width:7px;height:7px;border-radius:50%;background:#ffffff80;margin:auto}.slide-dot[aria-pressed=true]:after{background:white;width:15px;border-radius:8px}.slide-caption{position:absolute;right:12px;top:12px;z-index:3;background:#38252b80;color:white;font-size:10px;padding:5px 9px;border-radius:20px}.slideshow{touch-action:pan-y}@media(max-width:650px){.slideshow{min-height:250px}}@media(prefers-reduced-motion:reduce){.slideshow .banner-slide{transform:none!important;transition:none!important}}
+
+
+:root{--rose:var(--brand-accent);--ink:var(--brand-ink);--paper:var(--brand-bg);--line:#f2d9df}body{background:radial-gradient(ellipse at 8% 0%,var(--brand-pink),transparent 45%),radial-gradient(ellipse at 100% 35%,#eee4fa,transparent 40%),var(--brand-bg)!important}.site-header{padding-block:24px}.brand{letter-spacing:-.6px;color:var(--brand-ink)}.brand img{border:3px solid white;box-shadow:0 3px 12px #b75c8026}.table-pill{background:#fff;border:1px solid #f1ccd9;box-shadow:0 3px 0 #f3dce5;color:#8d4160;font-weight:700}.hero{border:5px solid white;background:linear-gradient(135deg,#ffe0e9,var(--brand-cream) 65%,#e8dcfa);box-shadow:0 12px 32px #a85e7820;border-radius:38px}.hero-copy{position:relative}.hero-copy:after{content:'♡';position:absolute;right:24px;top:18px;font-size:42px;color:#ce7798;transform:rotate(15deg);pointer-events:none}.eyebrow{letter-spacing:1.8px;background:#ffffffa8;border-radius:30px;padding:8px 12px;display:inline-block}.hero h1{color:var(--brand-accent);letter-spacing:-.065em}.hero a,.bg-pink-600{background:var(--brand-accent)!important;box-shadow:0 4px 0 #80304c22}.hero-photo{border-radius:30px;overflow:hidden}.category-nav{background:#fff7f0e8;gap:10px;padding:14px 2px}.category-nav a{font-weight:700;box-shadow:0 3px 0 #f0dbe3}.category-nav a.active,.category-nav a:hover{background:var(--brand-accent);color:white}.group-title{color:var(--brand-ink);display:flex;align-items:center;gap:10px}.group-title:before{content:'✿';color:#c95e87;background:var(--brand-pink);border-radius:12px;padding:4px 10px}.product-card{border:2px solid white;border-radius:26px;box-shadow:0 5px 20px #ad658015;padding:7px;background:#fff}.product-image{border-radius:19px;aspect-ratio:1.2}.product-card>div.flex-1,.product-info{padding:12px;display:flex;flex-direction:column;flex:1;min-width:0}.product-card h3{color:var(--brand-ink)!important;min-height:42px;overflow-wrap:anywhere}.product-card p{color:var(--brand-accent)!important;font-size:17px}.product-card>div.flex-1>div:last-child{margin-top:auto;gap:5px;flex-wrap:wrap}.product-card button{min-height:40px;border-radius:13px}.special-tag{background:var(--brand-pink);color:var(--brand-accent);top:15px;left:15px}.footer-note{color:#946578}#cartBar{background:#fff!important;border:2px solid #f2c9d8;bottom:max(12px,env(safe-area-inset-bottom))!important}#optionModal>div,#confirmCartModal>div{background:#fffaf6!important;border:2px solid #fff;max-height:94dvh;overflow-y:auto}#topping-list label{background:white;border-radius:16px}#topping-list label:has(input:checked){background:var(--brand-pink)}#customer-name{background:white;border:1px solid #e9c5d3;border-radius:14px}#checkoutBtn{min-height:48px;border-radius:18px} @media(max-width:650px){.hero{border-radius:28px}.hero-copy:after{font-size:28px;right:12px;top:12px}.hero-photo{border-radius:22px}.product-card{border-radius:20px;padding:5px}.product-image{border-radius:15px}.product-card>div.flex-1,.product-info{padding:9px 5px}.product-card p{font-size:15px}.product-card button{min-height:38px}.product-card h3{min-height:38px}.product-card>div.flex-1>div:last-child>button{flex:1}.site-header{padding-block:16px}}
+
+/* BINGSU LOVER · DINING TICKET V10
+   A single continuous ticket, compatible with the shared theme.css.
+   No changes to API, checkout, payment or receipt logic. */
+:root{
+  --ticket-surface:color-mix(in srgb,var(--brand-bg,#fffdf7) 30%,#fffdf7);
+  --ticket-gold:var(--gold,#c4a060);
+  --ticket-edge:color-mix(in srgb,var(--ticket-gold) 65%,#e9dcca);
+  --ticket-rule:color-mix(in srgb,var(--ticket-gold) 42%,#fff);
+  --ticket-ink:#29243a;
+  --ticket-outer:var(--brand-bg,#f8f5ef);
+  --ticket-gutter:clamp(16px,3.2vw,38px);
+}
+html body:has(.dining-ticket){padding:22px 14px 36px!important;min-height:100vh;color:var(--ticket-ink);font-family:Manrope,'Noto Sans Lao',system-ui,sans-serif!important}
+.dining-ticket{
+  position:relative;isolation:isolate;
+  width:min(100%,1020px);margin:0 auto;
+  background:var(--ticket-surface);
+  border:1px solid var(--ticket-edge);border-radius:18px 18px 12px 12px;
+  box-shadow:0 12px 50px #22182b15,0 1px 4px #25182912;
+  min-width:0;
+}
+.dining-ticket::after{
+  content:"";position:absolute;inset:5px;border:1px solid #cfb57b4d;border-radius:13px 13px 8px 8px;
+  pointer-events:none;z-index:4;
+}
+.dining-ticket .site-header{
+  width:auto;max-width:none;margin:0;
+  padding:15px var(--ticket-gutter)!important;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:78px;border-bottom:1px solid var(--ticket-rule);
+  border-radius:17px 17px 0 0;
+  background:var(--ticket-surface);
+}
+.dining-ticket .brand{display:flex;align-items:center;gap:10px;min-width:0;letter-spacing:0!important;color:var(--ticket-ink)!important}
+.dining-ticket .brand img{
+  width:49px!important;height:49px!important;flex:0 0 49px;
+  object-fit:contain!important;border-radius:50%;background:#fff;
+  border:1px solid var(--ticket-rule)!important;box-shadow:none!important;padding:2px
+}
+.brand-text{min-width:0;display:grid;gap:3px}
+.brand-text>span{font-family:Georgia,'Times New Roman',serif;font-size:clamp(20px,3.2vw,30px);font-weight:700;line-height:1.02;letter-spacing:-.04em;white-space:normal}
+.brand-text>small{font-size:9px;font-weight:700;letter-spacing:.2em;color:#776744;line-height:1.3}
+html body .dining-ticket .table-pill{
+  display:grid;justify-items:center;align-content:center;text-align:center;align-self:stretch;
+  min-width:91px;max-width:44%;gap:2px;margin:-5px 0 -5px auto;padding:5px 0 5px 17px!important;
+  color:var(--ticket-ink)!important;background:none!important;border:0!important;border-left:1px dashed var(--ticket-gold)!important;
+  border-radius:0!important;box-shadow:none!important;white-space:normal;
+}
+.table-pill span{font-size:9px;letter-spacing:.09em;line-height:1.4;white-space:nowrap;color:#776744;font-weight:700}
+.table-pill strong{font-family:Georgia,serif;font-size:29px;line-height:1.06;overflow-wrap:anywhere;max-width:100%}
+
+/* Retain the existing themed .hero background and festival artwork.
+   Only the ticket layout and frame are changed here. */
+html body .dining-ticket .hero{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)!important;
+  align-items:center!important;gap:clamp(18px,4vw,50px)!important;
+  margin:0!important;padding:24px var(--ticket-gutter)!important;
+  width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;
+  position:relative;isolation:isolate;
+}
+html body .dining-ticket .hero-copy{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  width:100%;min-width:0;max-width:none!important;padding:0!important;margin:0!important;
+  background:none!important;position:relative;z-index:2;text-align:left;
+}
+html body .dining-ticket .hero-copy::before{
+  position:static!important;transform:none!important;float:none!important;
+  width:fit-content!important;max-width:100%!important;height:auto!important;
+  margin:0 0 12px!important;padding:5px 11px!important;
+  font-size:clamp(10px,1.4vw,13px)!important;line-height:1.5!important;
+  border:1px solid var(--ticket-gold)!important;border-radius:4px!important;
+  box-shadow:inset 0 0 0 2px #ffffff10!important;letter-spacing:.075em!important;
+  white-space:normal!important;text-align:center!important;overflow-wrap:anywhere;
+}
+html body .dining-ticket .hero-copy::after{display:none!important;content:none!important}
+html body .dining-ticket .hero h1{
+  font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(38px,5.7vw,67px)!important;
+  font-weight:600!important;line-height:.99!important;letter-spacing:-.045em!important;
+  margin:0 0 10px!important;max-width:100%;overflow-wrap:normal;text-align:inherit;
+}
+html body .dining-ticket .hero p{font-size:14px!important;line-height:1.6!important;margin:0 0 14px!important;max-width:100%}
+html body .dining-ticket .hero a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:39px;padding:8px 15px!important;font-size:13px!important;border-radius:5px!important;text-decoration:none;font-weight:700;max-width:100%;white-space:normal}
+html body .dining-ticket .hero .hero-photo.slideshow{
+  width:100%!important;min-width:0!important;
+  height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:16/9;
+  position:relative!important;align-self:center!important;margin:0!important;
+  overflow:hidden!important;isolation:isolate;display:block!important;
+  border:2px solid #d5b36c!important;border-radius:8px!important;
+  background:#3b3035!important;box-shadow:0 6px 25px #0003!important;
+  -webkit-mask-image:none!important;mask-image:none!important;transform:none!important;
+}
+html body .dining-ticket .hero .hero-photo .banner-slide{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  max-height:none!important;max-width:none!important;object-fit:cover!important;object-position:center!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;
+}
+html body .dining-ticket .hero .hero-photo::before{
+  content:""!important;display:block!important;position:absolute!important;inset:4px!important;
+  width:auto!important;height:auto!important;border:1px solid #fbe7b6!important;outline:1px solid #6e4e29a0;
+  border-radius:3px!important;z-index:3!important;pointer-events:none!important;transform:none!important;
+  background:none!important;box-shadow:none!important;
+}
+html body .dining-ticket .hero .hero-photo::after{
+  content:""!important;display:block!important;position:absolute!important;inset:3px!important;
+  width:auto!important;height:auto!important;z-index:4!important;pointer-events:none!important;
+  padding:2px!important;border-radius:5px!important;transform:none!important;
+  background-image:linear-gradient(112deg,transparent 37%,#fff8d9bb 46%,#fff 50%,#e8c784a0 54%,transparent 63%)!important;
+  background-size:250% 100%!important;background-repeat:no-repeat!important;background-position:190% 0;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0)!important;
+  -webkit-mask-composite:xor!important;mask-composite:exclude!important;
+  animation:ticketGoldSweep 6s ease-in-out infinite!important;
+}
+@keyframes ticketGoldSweep{0%,15%{background-position:190% 0}65%,100%{background-position:-100% 0}}
+html body .dining-ticket .slide-controls,html body .dining-ticket .slide-caption{display:none!important}
+
+/* One perforated seam, with the semicircular cut-outs of a printed ticket. */
+.ticket-perforation{
+  height:22px;position:relative;margin:0;z-index:5;
+  background:repeating-linear-gradient(90deg,var(--ticket-gold) 0 4px,transparent 4px 8px) center/ calc(100% - 30px) 1px no-repeat,var(--ticket-surface);
+}
+.ticket-perforation::before,.ticket-perforation::after{
+  content:"";position:absolute;top:calc(50% - 10px);width:11px;height:21px;
+  background:var(--ticket-outer);border:1px solid var(--ticket-edge);pointer-events:none;
+}
+.ticket-perforation::before{left:-1px;border-left:0;border-radius:0 12px 12px 0}
+.ticket-perforation::after{right:-1px;border-right:0;border-radius:12px 0 0 12px}
+.ticket-menu-heading{
+  position:relative;display:flex;align-items:baseline;gap:14px;justify-content:space-between;
+  margin:0 var(--ticket-gutter);padding:5px 0 8px;
+}
+.ticket-menu-heading h2{font-size:22px;font-weight:800;line-height:1.5;margin:0;color:var(--ticket-ink)}
+.ticket-menu-heading>span{font-size:10px;letter-spacing:.24em;font-weight:800;color:#776744}
+
+/* Navigation is a part of the ticket, not a floating detached pill. */
+html body .dining-ticket #category-nav.category-nav{
+  display:flex!important;align-items:center;gap:7px;white-space:nowrap;
+  position:sticky!important;top:0!important;z-index:25;
+  max-width:none!important;width:100%!important;margin:0!important;
+  padding:9px var(--ticket-gutter) 11px!important;overflow-x:auto;scrollbar-width:none;
+  background:var(--ticket-surface)!important;border:0!important;border-bottom:1px solid var(--ticket-rule)!important;
+  border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+#category-nav::-webkit-scrollbar{display:none}
+html body .dining-ticket #category-nav.category-nav a{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  min-height:40px;padding:8px 14px!important;font-size:13px!important;font-weight:700;line-height:1.4;
+  border:1px solid var(--ticket-rule)!important;border-radius:5px!important;
+  background:#fff!important;color:var(--ticket-ink)!important;box-shadow:none!important;text-decoration:none;
+}
+html body .dining-ticket #category-nav.category-nav a:hover,
+html body .dining-ticket #category-nav.category-nav a.active,
+html body .dining-ticket #category-nav.category-nav a:focus-visible{
+  background:var(--brand-accent,#a63e64)!important;border-color:var(--brand-accent,#a63e64)!important;color:white!important
+}
+html body .dining-ticket #menu-container{width:auto!important;max-width:none!important;margin:0!important;padding:0 var(--ticket-gutter) 20px!important;min-width:0}
+.dining-ticket .menu-group{margin:0!important;padding:22px 0 24px;border:0;border-bottom:1px dashed var(--ticket-rule);scroll-margin-top:72px}
+.dining-ticket .menu-group:last-child{border-bottom:0;padding-bottom:4px}
+html body .dining-ticket .group-title{
+  display:flex;align-items:center;gap:9px;margin:0 0 14px!important;font-size:clamp(17px,2vw,22px)!important;
+  line-height:1.45;color:var(--ticket-ink)!important;font-weight:800;letter-spacing:0!important;overflow-wrap:anywhere
+}
+html body .dining-ticket .group-title::before{flex:0 0 auto;font-size:14px!important;background:none!important;padding:0!important;border-radius:0!important;color:#a08044!important}
+.dining-ticket .product-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 24px!important}
+html body .dining-ticket .product-card{
+  display:grid!important;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:13px;align-items:stretch!important;
+  min-width:0;min-height:133px;padding:12px 0!important;margin:0!important;position:relative;
+  background:none!important;border:0!important;border-bottom:1px solid #e6dcc9!important;
+  border-radius:0!important;box-shadow:none!important;animation:none!important;transform:none!important;overflow:visible!important
+}
+html body .dining-ticket .product-card:hover{transform:none!important;box-shadow:none!important}
+html body .dining-ticket .product-image{
+  display:block!important;align-self:start;width:100%!important;aspect-ratio:1/1;
+  height:auto!important;max-height:none!important;border:1px solid var(--ticket-rule);
+  border-radius:6px!important;object-fit:cover!important;background:#eee8dc!important
+}
+html body .dining-ticket .product-card>div.flex-1,html body .dining-ticket .product-info{padding:0!important;min-width:0;display:flex!important;flex-direction:column;justify-content:flex-start}
+html body .dining-ticket .product-card h3{font-size:14px!important;font-weight:700;line-height:1.55!important;margin:0!important;min-height:0!important;color:var(--ticket-ink)!important;overflow-wrap:anywhere}
+html body .dining-ticket .product-card p{margin:4px 0 8px!important;font-size:17px!important;line-height:1.3;color:var(--brand-accent,#a63e64)!important;white-space:normal;font-weight:800}
+html body .dining-ticket .product-card>div.flex-1>div:last-child{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:auto!important;flex-wrap:wrap}
+html body .dining-ticket .product-card>div.flex-1>div:last-child>div{
+  display:flex;align-items:center;gap:0;min-width:0;border:1px solid var(--ticket-rule)!important;border-radius:5px!important;background:#fff!important;box-shadow:none!important
+}
+html body .dining-ticket .product-card button{min-height:40px!important;min-width:34px;padding:6px 9px!important;border-radius:5px!important;font-size:12px!important;line-height:1.45}
+html body .dining-ticket .product-card [id^=qty-]{min-width:22px;text-align:center;padding:0 4px!important;font-size:12px!important}
+html body .dining-ticket .product-card>div.flex-1>div:last-child>button{flex:1 0 auto;max-width:150px;color:white!important}
+html body .dining-ticket .special-tag{position:absolute;left:4px;top:16px;border-radius:3px!important;font-size:9px!important;padding:3px 6px!important;background:#fffdf4!important;color:#7d5b22!important;box-shadow:0 2px 8px #0002}
+.dining-ticket .footer-note{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;
+  margin:0;padding:16px var(--ticket-gutter) 18px!important;border-top:1px dashed var(--ticket-gold);
+  background:#f8f0dc;color:#6d5b3e!important;font-size:11px!important;line-height:1.5;border-radius:0 0 11px 11px
+}
+.dining-ticket .footer-note span:first-child{font-weight:800;letter-spacing:.12em}
+/* Cart is the sticky tear-off stub of the SAME ticket, not a separate floating bubble. */
+html body .dining-ticket #cartBar{
+  position:sticky!important;bottom:0!important;left:auto!important;right:auto!important;top:auto!important;
+  width:100%!important;max-width:none!important;margin:0!important;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:10px!important;
+  border:0!important;border-top:1px dashed var(--ticket-gold)!important;border-radius:0 0 11px 11px!important;
+  background:var(--ticket-surface)!important;backdrop-filter:none!important;
+  box-shadow:0 -6px 18px #31230c12!important;
+  padding:12px var(--ticket-gutter) max(12px,env(safe-area-inset-bottom))!important
+}
+html body .dining-ticket #cartBar.hidden,html body .dining-ticket #cartBar[hidden],html body .dining-ticket #cartBar [hidden]{display:none!important}
+html body .dining-ticket #cartBar>div{min-width:0;flex:1}
+html body .dining-ticket #cartBar button{border-radius:5px!important;min-height:42px;font-size:12px!important;white-space:normal;line-height:1.4}
+html body .dining-ticket #cartTotal{color:var(--ticket-ink)!important;overflow-wrap:anywhere}
+html body .dining-ticket #last-slip-button{background:#fff!important;color:var(--ticket-ink)!important;border:1px solid var(--ticket-gold)!important}
+body:has(.dining-ticket) #optionModal>div,body:has(.dining-ticket) #confirmCartModal>div{
+  border:1px solid var(--ticket-gold)!important;background:var(--ticket-surface)!important;
+  box-shadow:0 12px 60px #0004!important;
+}
+body:has(.dining-ticket) #optionModal h2,body:has(.dining-ticket) #confirmCartModal h2{color:var(--ticket-ink)!important}
+body:has(.dining-ticket) #optionModal button,body:has(.dining-ticket) #confirmCartModal button{min-height:40px}
+@media(max-width:760px){
+  :root{--ticket-gutter:15px}
+  html body:has(.dining-ticket){padding:12px 10px 22px!important}
+  .dining-ticket{width:min(100%,490px);border-radius:13px}
+  .dining-ticket .site-header{min-height:65px;padding:12px var(--ticket-gutter)!important;border-radius:12px 12px 0 0}
+  .dining-ticket .brand img{width:39px!important;height:39px!important;flex-basis:39px}
+  .brand-text>span{font-size:23px}
+  .brand-text>small{font-size:8px;letter-spacing:.14em}
+  html body .dining-ticket .table-pill{min-width:70px;padding-left:10px!important}
+  .table-pill strong{font-size:25px}
+  .table-pill span{font-size:8px}
+  html body .dining-ticket .hero{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:16px var(--ticket-gutter) 15px!important}
+  html body .dining-ticket .hero-copy{align-items:center!important;text-align:center}
+  html body .dining-ticket .hero-copy::before{font-size:10px!important;margin-bottom:8px!important;padding:4px 9px!important}
+  html body .dining-ticket .hero h1{font-size:clamp(30px,8.8vw,43px)!important;margin-bottom:5px!important;line-height:1.1!important}
+  html body .dining-ticket .hero h1 br{display:none}
+  html body .dining-ticket .hero p{font-size:12px!important;margin-bottom:9px!important}
+  html body .dining-ticket .hero a{font-size:11px!important;min-height:34px;padding:6px 11px!important}
+  html body .dining-ticket .hero .hero-photo.slideshow{aspect-ratio:16/9!important;border-radius:5px!important}
+  .ticket-perforation{height:18px}
+  .ticket-menu-heading h2{font-size:18px}
+  html body .dining-ticket #category-nav.category-nav{padding:8px var(--ticket-gutter) 10px!important;gap:6px}
+  html body .dining-ticket #category-nav.category-nav a{font-size:12px!important;min-height:38px;padding:7px 10px!important}
+  .dining-ticket .menu-group{padding:17px 0 16px}
+  .dining-ticket .product-grid{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+  html body .dining-ticket .product-card{grid-template-columns:100px minmax(0,1fr);min-height:114px;gap:12px;padding:11px 0!important}
+  html body .dining-ticket .product-card h3{font-size:13px!important}
+  html body .dining-ticket .product-card p{font-size:15px!important;margin:3px 0 6px!important}
+  html body .dining-ticket .product-card button{min-height:40px!important}
+  html body .dining-ticket .product-card>div.flex-1>div:last-child>button{max-width:110px}
+  .dining-ticket .footer-note{font-size:10px!important}
+}
+@media(max-width:340px){
+  :root{--ticket-gutter:12px}
+  html body:has(.dining-ticket){padding-inline:7px!important}
+  .brand-text>span{font-size:20px}
+  .dining-ticket .brand{gap:7px}
+  html body .dining-ticket .product-card{grid-template-columns:83px minmax(0,1fr);gap:8px}
+  html body .dining-ticket .product-card button{padding-inline:7px!important}
+  html body .dining-ticket #cartBar{gap:5px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body .dining-ticket .hero .hero-photo::after{animation:none!important;opacity:0}
+  html body .dining-ticket .hero .banner-slide{transition:none!important;transform:none!important}
+}
+
+/* BINGSU LOVER / V11 COLLECTIBLE FESTIVAL TICKETS */
+:root{
+  --ticket-cut:11px;--ticket-cut-radius:50%;--ticket-outline:var(--ticket-gold);
+  --ticket-stripe:repeating-linear-gradient(90deg,var(--ticket-outline) 0 5px,transparent 5px 11px);
+  --ticket-paper-pattern:none;--ticket-masthead-pattern:none;--ticket-end-pattern:none;
+  --ticket-notch-transform:none;--ticket-header-radius:14px;--ticket-band:#f8f0dc;
+}
+html[data-ticket-style="newyear"]{
+  --ticket-outline:#b79856;--ticket-cut:11px;--ticket-cut-radius:0;
+  --ticket-notch-transform:rotate(45deg);--ticket-header-radius:6px;
+  --ticket-stripe:repeating-linear-gradient(90deg,#b39450 0 9px,transparent 9px 13px,#b39450 13px 15px,transparent 15px 21px);
+  --ticket-masthead-pattern:repeating-linear-gradient(135deg,transparent 0 18px,#be9f6020 18px 19px,transparent 19px 38px);
+  --ticket-end-pattern:repeating-linear-gradient(45deg,transparent 0 11px,#ab85442b 11px 12px,transparent 12px 22px);
+  --ticket-band:#f6edda;--ticket-gold:#d2b06c
+}
+html[data-ticket-style="lunar"]{
+  --ticket-outline:#a98236;--ticket-gold:#d6b15e;--ticket-cut:13px;--ticket-cut-radius:2px;
+  --ticket-header-radius:3px;--ticket-band:#fff1d7;
+  --ticket-stripe:repeating-linear-gradient(90deg,#ac632d 0 5px,transparent 5px 8px,#ac632d 8px 13px,transparent 13px 20px);
+  --ticket-masthead-pattern:repeating-linear-gradient(45deg,#b68e3c19 0 1px,transparent 1px 16px),repeating-linear-gradient(-45deg,#b68e3c19 0 1px,transparent 1px 16px);
+  --ticket-end-pattern:repeating-linear-gradient(90deg,transparent 0 11px,#b68e3c25 11px 12px,transparent 12px 23px);
+}
+html[data-ticket-style="songkran"]{
+  --ticket-outline:#4c9d9f;--ticket-gold:#d4b66d;--ticket-cut:14px;--ticket-cut-radius:50%;
+  --ticket-header-radius:21px;--ticket-band:#e8f6f3;
+  --ticket-stripe:repeating-linear-gradient(90deg,#67aeb0 0 4px,transparent 4px 9px);
+  --ticket-masthead-pattern:radial-gradient(ellipse at 50% 100%,transparent 57%,#439a9e21 58% 61%,transparent 62%) 0 0/38px 18px;
+  --ticket-end-pattern:radial-gradient(ellipse at 50% 0%,transparent 58%,#439a9e25 59% 63%,transparent 64%) 0 0/38px 19px;
+}
+html[data-ticket-style="christmas"]{
+  --ticket-outline:#a78042;--ticket-gold:#caa95c;--ticket-cut:11px;--ticket-cut-radius:50%;
+  --ticket-header-radius:12px;--ticket-band:#edf3e8;
+  --ticket-stripe:repeating-linear-gradient(90deg,#246f56 0 8px,transparent 8px 13px,#a33546 13px 20px,transparent 20px 25px);
+  --ticket-masthead-pattern:radial-gradient(circle,#417d6427 0 1.4px,transparent 1.8px) 0 0/23px 23px,radial-gradient(circle,#9d405b20 0 1px,transparent 1.3px) 11px 11px/23px 23px;
+  --ticket-end-pattern:repeating-linear-gradient(135deg,transparent 0 13px,#3263471b 13px 17px,transparent 17px 31px,#b43c4417 31px 35px);
+}
+html[data-ticket-style="halloween"]{
+  --ticket-outline:#a56736;--ticket-gold:#b9844f;--ticket-cut:12px;--ticket-cut-radius:0;
+  --ticket-notch-transform:rotate(45deg);--ticket-header-radius:4px;--ticket-band:#fff1df;
+  --ticket-stripe:repeating-linear-gradient(90deg,#9a5a31 0 4px,transparent 4px 8px,#4d365c 8px 12px,transparent 12px 16px);
+  --ticket-masthead-pattern:repeating-linear-gradient(135deg,transparent 0 18px,#744b9220 18px 19px,transparent 19px 36px);
+  --ticket-end-pattern:repeating-linear-gradient(45deg,transparent 0 9px,#bc733d24 9px 11px,transparent 11px 20px);
+}
+html[data-ticket-style="royal"]{
+  --ticket-outline:#b09358;--ticket-gold:#d4ae67;--ticket-cut:13px;--ticket-cut-radius:50%;
+  --ticket-header-radius:22px;--ticket-band:#f3eaf5;
+  --ticket-stripe:repeating-linear-gradient(90deg,#b09358 0 3px,transparent 3px 8px,#ad8ebf 8px 11px,transparent 11px 16px);
+  --ticket-masthead-pattern:radial-gradient(circle,transparent 39%,#b8955722 40% 43%,transparent 44%) 0 0/44px 44px,radial-gradient(circle,transparent 39%,#9f75ba16 40% 43%,transparent 44%) 22px 22px/44px 44px;
+  --ticket-end-pattern:radial-gradient(ellipse at center,transparent 42%,#b8955725 43% 46%,transparent 47%) 0 0/30px 24px;
+}
+html[data-ticket-style="everyday"]{
+  --ticket-outline:#c6969e;--ticket-gold:#dab477;--ticket-cut:12px;--ticket-cut-radius:50%;
+  --ticket-header-radius:24px;--ticket-band:#fff0ef;
+  --ticket-stripe:repeating-linear-gradient(90deg,#cb929d 0 4px,transparent 4px 10px);
+  --ticket-masthead-pattern:radial-gradient(circle,#c98b981f 0 1.7px,transparent 2px) 0 0/17px 17px;
+  --ticket-end-pattern:radial-gradient(circle,#c98b9829 0 1.3px,transparent 1.8px) 0 0/14px 14px;
+}
+html body .dining-ticket{
+  border-color:var(--ticket-outline)!important;
+  border-radius:var(--ticket-header-radius)!important;
+}
+.dining-ticket::after{border-color:color-mix(in srgb,var(--ticket-outline) 45%,transparent);border-radius:max(4px,calc(var(--ticket-header-radius) - 4px))}
+html body .dining-ticket .site-header{
+  background:var(--ticket-masthead-pattern),var(--ticket-surface)!important;
+  border-radius:calc(var(--ticket-header-radius) - 1px) calc(var(--ticket-header-radius) - 1px) 0 0!important;
+  border-bottom:1px solid var(--ticket-outline)!important;
+}
+html body .dining-ticket .footer-note{
+  background:var(--ticket-end-pattern),var(--ticket-band)!important;
+  border-top-color:var(--ticket-outline)!important;
+}
+html body .dining-ticket .hero .hero-photo.slideshow{border-color:var(--ticket-gold)!important}
+html body .dining-ticket .hero-copy::before{border-color:var(--ticket-gold)!important}
+html body .dining-ticket .ticket-perforation{
+  background:var(--ticket-stripe) center/calc(100% - 30px) 1px no-repeat,var(--ticket-surface)!important;
+}
+html body .dining-ticket .menu-group{
+  position:relative;border-bottom:0!important;
+  padding-bottom:24px;
+}
+/* Full-width tear line between categories, including edge notches. */
+html body .dining-ticket .menu-group:not(:first-child){
+  padding-top:26px!important;
+  background:var(--ticket-stripe) top left/100% 1px no-repeat!important;
+}
+html body .dining-ticket .menu-group:not(:first-child)::before,
+html body .dining-ticket .menu-group:not(:first-child)::after{
+  content:"";position:absolute;z-index:6;top:calc(-1 * var(--ticket-cut));
+  width:var(--ticket-cut);height:calc(2 * var(--ticket-cut));
+  background:var(--ticket-outer);border:1px solid var(--ticket-outline);
+  pointer-events:none;
+}
+html body .dining-ticket .menu-group:not(:first-child)::before{left:calc(-1 * var(--ticket-gutter) - 1px);border-left:0;border-radius:0 var(--ticket-cut-radius) var(--ticket-cut-radius) 0}
+html body .dining-ticket .menu-group:not(:first-child)::after{right:calc(-1 * var(--ticket-gutter) - 1px);border-right:0;border-radius:var(--ticket-cut-radius) 0 0 var(--ticket-cut-radius)}
+html body .dining-ticket .group-title::before{color:var(--ticket-outline)!important}
+html body .dining-ticket .product-card{border-bottom-color:color-mix(in srgb,var(--ticket-outline) 27%,#fff)!important}
+html body .dining-ticket #cartBar{border-top-color:var(--ticket-outline)!important}
+#sweet-receipt.ticket-slip-dialog{border-radius:12px!important;padding:14px!important}
+#sweet-receipt.ticket-slip-dialog img{border:0!important;border-radius:0!important;display:block;width:100%;height:auto!important}
+#sweet-receipt.ticket-slip-dialog a{border-radius:6px!important}
+@media(max-width:760px){
+  html body .dining-ticket .menu-group:not(:first-child){padding-top:23px!important}
+  html body .dining-ticket .menu-group{padding-bottom:19px}
+}
+/* Motif of the existing category-title ornament follows the festival. */
+html[data-ticket-style="newyear"] body .dining-ticket .group-title::before{content:"✦"!important}
+html[data-ticket-style="lunar"] body .dining-ticket .group-title::before{content:"◆"!important}
+html[data-ticket-style="songkran"] body .dining-ticket .group-title::before{content:"✿"!important}
+html[data-ticket-style="christmas"] body .dining-ticket .group-title::before{content:"❄"!important}
+html[data-ticket-style="halloween"] body .dining-ticket .group-title::before{content:"✷"!important}
+html[data-ticket-style="royal"] body .dining-ticket .group-title::before{content:"✧"!important}
+html[data-ticket-style="everyday"] body .dining-ticket .group-title::before{content:"♡"!important}
+
+/* V12 / SOFT COLLECTOR TICKET
+   One coherent set of radii, smooth half-circle cuts across ALL themes. */
+:root{
+  --ticket-round:26px;
+  --ticket-photo-round:18px;
+  --ticket-control-round:12px;
+  --ticket-notch:13px;
+}
+html[data-ticket-style] body .dining-ticket{
+  --ticket-header-radius:var(--ticket-round);
+  --ticket-cut:var(--ticket-notch);
+  --ticket-cut-radius:var(--ticket-notch);
+  border-radius:var(--ticket-round)!important;
+}
+html body .dining-ticket::after{
+  border-radius:calc(var(--ticket-round) - 5px)!important;
+}
+html body .dining-ticket .site-header{
+  border-radius:calc(var(--ticket-round) - 1px) calc(var(--ticket-round) - 1px) 0 0!important;
+}
+/* Keep the body contiguous like a real printed ticket, not separate floating cards. */
+html body .dining-ticket .hero-copy::before{
+  border-radius:12px!important;
+  padding:6px 13px!important;
+}
+html body .dining-ticket .hero a{
+  border-radius:var(--ticket-control-round)!important;
+}
+html body .dining-ticket .hero .hero-photo.slideshow{
+  border-radius:var(--ticket-photo-round)!important;
+}
+html body .dining-ticket .hero .hero-photo.slideshow::before{
+  border-radius:calc(var(--ticket-photo-round) - 5px)!important;
+}
+html body .dining-ticket .hero .hero-photo.slideshow::after{
+  border-radius:calc(var(--ticket-photo-round) - 3px)!important;
+}
+html body .dining-ticket #category-nav.category-nav a{
+  border-radius:var(--ticket-control-round)!important;
+  background-clip:padding-box!important;
+}
+html body .dining-ticket .product-image{
+  border-radius:14px!important;
+}
+html body .dining-ticket .product-card{
+  border-radius:14px!important;
+}
+html body .dining-ticket .product-card>div.flex-1>div:last-child>div{
+  border-radius:var(--ticket-control-round)!important;
+  overflow:hidden;
+}
+html body .dining-ticket .product-card button,
+html body .dining-ticket #cartBar button{
+  border-radius:var(--ticket-control-round)!important;
+}
+html body .dining-ticket .special-tag{border-radius:8px!important}
+html body .dining-ticket .footer-note,
+html body .dining-ticket #cartBar{
+  border-radius:0 0 calc(var(--ticket-round) - 1px) calc(var(--ticket-round) - 1px)!important;
+}
+html body .dining-ticket .ticket-perforation::before,
+html body .dining-ticket .menu-group:not(:first-child)::before{
+  width:var(--ticket-notch)!important;height:calc(2 * var(--ticket-notch))!important;
+  border-radius:0 var(--ticket-notch) var(--ticket-notch) 0!important;
+  clip-path:none!important;transform:none!important;
+}
+html body .dining-ticket .ticket-perforation::after,
+html body .dining-ticket .menu-group:not(:first-child)::after{
+  width:var(--ticket-notch)!important;height:calc(2 * var(--ticket-notch))!important;
+  border-radius:var(--ticket-notch) 0 0 var(--ticket-notch)!important;
+  clip-path:none!important;transform:none!important;
+}
+html body .dining-ticket .ticket-perforation::before,
+html body .dining-ticket .ticket-perforation::after{top:calc(50% - var(--ticket-notch))!important}
+html body .dining-ticket .menu-group:not(:first-child)::before,
+html body .dining-ticket .menu-group:not(:first-child)::after{top:calc(-1 * var(--ticket-notch))!important}
+html body #sweet-receipt.ticket-slip-dialog{
+  border-radius:24px!important;
+  padding:16px!important;
+}
+html body #sweet-receipt.ticket-slip-dialog img{
+  border-radius:12px!important;
+}
+html body #sweet-receipt.ticket-slip-dialog a,
+html body #sweet-receipt.ticket-slip-dialog button{
+  border-radius:var(--ticket-control-round)!important;
+}
+@media(max-width:760px){
+  :root{--ticket-round:22px;--ticket-photo-round:15px;--ticket-control-round:11px;--ticket-notch:11px}
+  html body .dining-ticket .product-image{border-radius:12px!important}
+  html body #sweet-receipt.ticket-slip-dialog{padding:12px!important;border-radius:21px!important}
+}
