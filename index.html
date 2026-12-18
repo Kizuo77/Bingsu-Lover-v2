@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bingsu Lover - ສັ່ງອາຫານ</title>
+    
+    <link rel="apple-touch-icon" href="assets/logo.png">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/customer.css?v=dining-ticket-v11">
+<meta name="theme-color" content="#fff7f0"><script>
+function ticketSlideFallback(img, n) {
+    const next = Number(img.dataset.fallback || 0);
+    const ext = ['webp','png','jpeg'];
+    if (next >= ext.length) { img.onerror = null; return; }
+    img.dataset.fallback = String(next + 1);
+    img.src = 'assets/slide' + n + '.' + ext[next];
+}
+</script>
+</head>
+<body data-table="01" class="bg-gray-100 font-sans p-4 pb-28">
+    <div class="dining-ticket">
+        <header class="site-header">
+            <div class="brand">
+                <img src="assets/logo.png" alt="Bingsu Lover" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1DUy6y4NfvVQ99p1FNEvByRjY_66tGBkB'">
+                <div class="brand-text"><span>Bingsu Lover</span><small>DESSERT CAFÉ</small></div>
+            </div>
+            <div class="table-pill"><span>ໂຕະ / TABLE</span><strong id="table-number">01</strong></div>
+        </header>
+        <section class="hero">
+            <div class="hero-copy">
+                <h1>Love at<br> first bite.</h1>
+                <p>ຄວາມສຸກໃນທຸກຄຳ</p>
+                <a href="#group-0">ເລືອກເມນູ <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-photo slideshow" aria-label="Bingsu Lover gallery">
+                <img class="banner-slide shown" src="assets/slide1.jpg" alt="Bingsu Lover – 1" aria-hidden="false" onerror="ticketSlideFallback(this,1)">
+                <img class="banner-slide" src="assets/slide2.jpg" alt="Bingsu Lover – 2" aria-hidden="true" onerror="ticketSlideFallback(this,2)">
+                <img class="banner-slide" src="assets/slide3.jpg" alt="Bingsu Lover – 3" aria-hidden="true" onerror="ticketSlideFallback(this,3)">
+                <img class="banner-slide" src="assets/slide4.jpg" alt="Bingsu Lover – 4" aria-hidden="true" onerror="ticketSlideFallback(this,4)">
+                <div class="slide-controls">
+                    <button type="button" class="slide-prev" aria-label="Previous slide">‹</button>
+                    <button type="button" class="slide-dot" data-slide="0" aria-label="Slide 1" aria-pressed="true"></button>
+                    <button type="button" class="slide-dot" data-slide="1" aria-label="Slide 2" aria-pressed="false"></button>
+                    <button type="button" class="slide-dot" data-slide="2" aria-label="Slide 3" aria-pressed="false"></button>
+                    <button type="button" class="slide-dot" data-slide="3" aria-label="Slide 4" aria-pressed="false"></button>
+                    <button type="button" class="slide-next" aria-label="Next slide">›</button>
+                    <button type="button" class="slide-pause" aria-label="Pause slideshow">Ⅱ</button>
+                </div>
+            </div>
+        </section>
+        <div class="ticket-perforation" aria-hidden="true"></div>
+        <div class="ticket-menu-heading"><h2>ເມນູອາຫານ</h2><span>MENU</span></div>
+        <nav class="category-nav" id="category-nav" aria-label="Menu categories"></nav>
+        <main id="menu-container">ກຳລັງໂຫຼດເມນູ...</main>
+        <footer class="footer-note"><span>BINGSU LOVER ♡</span><span>Happiness in every bite.</span></footer>
+        <!-- Bottom Cart Bar -->
+    <div id="cartBar" class="hidden">
+        <div>
+            <p class="text-xs text-gray-500"><span id="cartCount" class="font-bold text-pink-600">0</span> ລາຍການໃນກະຕ່າ</p>
+            <p id="cartTotal" class="font-bold text-base text-gray-800">0 ₭</p>
+        </div>
+        <button onclick="openConfirmCartModal()" class="bg-pink-600 hover:bg-pink-700 text-white px-5 py-2.5 rounded-xl font-bold text-xs shadow transition">
+            ກວດສອບກະຕ່າ →
+        </button>
+    </div>
+    </div>
+    <!-- Option Modal -->
+    <div id="optionModal" class="fixed inset-0 bg-black/50 hidden z-50 flex items-end justify-center">
+        <div class="bg-white w-full max-w-md rounded-t-3xl p-5 max-h-[85vh] overflow-y-auto shadow-2xl">
+            <div class="flex justify-between items-center mb-4 border-b pb-2">
+                <h2 id="modalTitle" class="font-bold text-base text-gray-800"></h2>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 font-bold text-xl">&times;</button>
+            </div>
+            <div class="space-y-4 text-xs">
+                <div>
+                    <label id="modalOptionLabel" class="font-bold text-gray-700 block mb-2">ເລືອກເພີ່ມເຕີມ</label>
+                    <div id="topping-list" class="space-y-2"></div>
+                </div>
+            </div>
+            <div class="mt-6 pt-4 border-t flex items-center justify-between">
+                <div>
+                    <p class="text-[11px] text-gray-500 font-bold">ລາຄາລວມ</p>
+                    <p id="modalPrice" class="font-bold text-base text-pink-600">0 ₭</p>
+                </div>
+                <button onclick="addToCartModal()" class="bg-pink-600 hover:bg-pink-700 text-white px-5 py-2.5 rounded-xl font-bold shadow text-xs transition">ເພີ່ມໃສ່ກະຕ່າ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Cart Modal -->
+    <div id="confirmCartModal" class="fixed inset-0 bg-black/50 hidden z-50 flex items-end justify-center">
+        <div class="bg-white w-full max-w-md rounded-t-3xl p-5 max-h-[90vh] flex flex-col shadow-2xl">
+            <div class="flex justify-between items-center mb-3 border-b pb-2">
+                <h2 class="font-bold text-base text-gray-800">🛒 ກວດສອບລາຍການສັ່ງຊື້</h2>
+                <button onclick="closeConfirmCartModal()" class="text-gray-400 hover:text-gray-600 font-bold text-xl">&times;</button>
+            </div>
+            
+            <div id="confirm-cart-items" class="space-y-3 overflow-y-auto flex-1 pr-1 max-h-[35vh] text-xs"></div>
+
+            <div class="mt-3 pt-3 border-t space-y-3 text-xs">
+                <div>
+                    <label class="font-bold text-gray-700 block mb-1">👤 ຊື່ ຫຼື ເບີໂທລະສັບຜູ້ສັ່ງ <span class="text-red-500">*</span>:</label>
+                    <input type="text" id="customer-name" placeholder="ກະລຸນາປ້ອນຊື່ ຫຼື ເບີໂທ..." class="w-full border border-gray-200 p-2.5 rounded-xl bg-gray-50 text-xs focus:outline-none focus:border-pink-500 font-medium">
+                </div>
+
+                <div class="flex justify-between items-center font-bold text-sm pt-1">
+                    <span class="text-gray-700">ລວມຍອດທັງໝົດ:</span>
+                    <span id="confirm-cart-total" class="text-pink-600 text-base">0 ₭</span>
+                </div>
+                
+                <button id="checkoutBtn" onclick="submitOrder()" class="w-full bg-pink-600 hover:bg-pink-700 text-white py-3 rounded-xl font-bold shadow text-xs transition">
+                    ຢືນຢັນສັ່ງອາຫານ ແລະ ບັນທຶກໃບບິນ 🚀
+                </button>
+            </div>
+        </div>
+    </div>
+
+<script src="api.js"></script>
+<script src="customer.js"></script>
+<script src="ticket-design.js?v=11"></script>
+</body>
+</html>
